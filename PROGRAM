@@ -1,0 +1,99 @@
+expense_list = []
+
+def add_income(income):
+    amount = int(input("Enter income: "))
+    income = income + amount
+    print("Income Added")
+    return income
+
+def add_expense():
+    category = input("Enter category: ")
+    amount = int(input("Enter expense amount: "))
+
+    expense = {"Category": category, "Amount": amount}
+    expense_list.append(expense)
+
+    file = open("expense.txt", "a")
+    file.write(category + " " + str(amount) + "\n")
+    file.close()
+
+    print("Expense Added")
+
+def monthly_report(income):
+    total = 0
+
+    for i in expense_list:
+        total = total + i["Amount"]
+
+    print("Total Income =", income)
+    print("Total Expense =", total)
+    print("Balance =", income - total)
+
+def highest_spending():
+    categories = {}
+
+    for i in expense_list:
+        cat = i["Category"]
+        amt = i["Amount"]
+
+        if cat in categories:
+            categories[cat] = categories[cat] + amt
+        else:
+            categories[cat] = amt
+
+    highest_amount = 0
+    highest_category = ""
+
+    for cat in categories:
+        if categories[cat] > highest_amount:
+            highest_amount = categories[cat]
+            highest_category = cat
+
+    print("Highest Spending Category =", highest_category)
+    print("Amount =", highest_amount)
+
+def budget_warning(income):
+    total = 0
+
+    for i in expense_list:
+        total = total + i["Amount"]
+
+    if total > income:
+        print("Warning! Budget Exceeded")
+    else:
+        print("Budget is Under Control")
+
+income = 0
+
+while True:
+    print("\nSMART EXPENSE ANALYZER")
+    print("1. Add Income")
+    print("2. Add Expense")
+    print("3. Monthly Report")
+    print("4. Highest Spending Category")
+    print("5. Budget Warning")
+    print("6. Exit")
+
+    choice = int(input("Enter Choice: "))
+
+    if choice == 1:
+        income = add_income(income)
+
+    elif choice == 2:
+        add_expense()
+
+    elif choice == 3:
+        monthly_report(income)
+
+    elif choice == 4:
+        highest_spending()
+
+    elif choice == 5:
+        budget_warning(income)
+
+    elif choice == 6:
+        print("Program Ended")
+        break
+
+    else:
+        print("Invalid Choice")
